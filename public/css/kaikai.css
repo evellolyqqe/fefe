@@ -1,0 +1,173 @@
+/* GENERAL */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.ok {
+  /* background-color: orange;  */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* WRAPPER */
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* TABLE */
+.table1 {
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1000px;
+  text-align: center;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+
+  color: #000000;
+  background-color: rgba(36, 36, 36, 0.02);
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 600;
+  font-size: 1.2em;
+  backdrop-filter: blur(6px);
+}
+
+.table1 th, .table1 td {
+  padding: 20px 25px;
+}
+
+.table1 tr {
+  height: 50px;
+}
+
+.table1 tr:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transition: 0.25s;
+}
+
+/* INPUTS IN TABLE */
+.table1 input[type="text"],
+.table1 input[type="password"] {
+  display: block;
+  margin: 15px auto; 
+  padding: 8px;
+  width: 80%;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  text-align: center;
+  background-color: #333;
+  color: white;
+}
+
+/* TITLES */
+.tc h1 {
+  font-weight: 700;
+  font-size: 2em;
+  color: #f7f7f7;
+}
+
+.texting h3 {
+  font-weight: 300;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 2em;
+}
+
+/* GENERIC BUTTON */
+.btn {
+  background-color: #8a8a8a !important;
+  color: #fff !important;
+  border: 2px solid #a4a4a4 !important;
+  padding: 10px 20px !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  font-size: 16px !important;
+  transition: 0.3s !important;
+}
+
+.btn:hover {
+  background-color: #fafafa !important;
+  color: black !important;
+}
+
+.btn-glass-view {
+    padding: 6px 18px !important;
+    border: none !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.4px !important;
+    cursor: pointer !important;
+
+    background: rgba(140, 70, 200, 0.45) !important;
+    color: #fff !important;
+
+    backdrop-filter: blur(8px) !important;
+    box-shadow: 0 0 12px rgba(140, 70, 200, 0.45) !important;
+
+    transition: 0.25s ease !important;
+}
+
+.btn-glass-view:hover {
+    background: rgba(170, 100, 230, 0.65) !important;
+    box-shadow: 0 0 18px rgba(170, 100, 230, 0.9) !important;
+    transform: translateY(-2px) !important;
+}
+
+.btn-glass-view:active {
+    transform: scale(0.95) !important;
+    background: rgba(120, 60, 180, 0.55) !important;
+}
+
+/* Wrapper centers everything */
+.custom-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Base pagination */
+.custom-pagination .pagination {
+    display: flex;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+}
+
+/* Glass buttons */
+.custom-pagination .page-link {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: none !important;
+    padding: 8px 16px !important;
+    color: white !important;
+    border-radius: 10px !important;
+    backdrop-filter: blur(8px);
+    transition: 0.2s;
+}
+
+/* Hover */
+.custom-pagination .page-link:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-2px);
+}
+
+/* Active page */
+.custom-pagination .active .page-link {
+    background: linear-gradient(135deg, #a468ff, #6c2bff) !important;
+    box-shadow: 0 0 12px rgba(160, 70, 255, 0.7);
+    transform: scale(1.05);
+}
+
+/* Disabled (prev/next) */
+.custom-pagination .disabled .page-link {
+    opacity: 0.4;
+}

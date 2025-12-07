@@ -1,104 +1,86 @@
-<!DOCTYPE html>
-<html>
-<head>
-     <link rel="icon" href="{{ asset('foto/baobei.jpg') }}" type="image/png">
+@extends('layout')
 
-    <title>Login</title>
-    <style>
-        body {
-            background-image: url('{{ asset('foto/bg2.jpg') }}');
-            background-size: cover;
-            color: #000;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
+@section('content')
 
-        table {
-            background-color: rgba(45, 45, 45, 0.9); 
-            width: 50%;
-            border-collapse: collapse;
-            max-width: 900px;
-            margin: 100px auto 0 auto;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-            border-radius: 12px; 
-            overflow: hidden;
-        }
+<br>
 
-        th, td {
-            padding: 14px;
-            text-align: center;
-            border-bottom: 1px solid #333;
-            color: white;
-        }
 
-        input[type="text"],
-        input[type="password"] {
-            padding: 8px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            width: 80%;
-        }
+<table class="table1">
+    <tr>
+        <th colspan="2" class="login-header"><h1>Login</h1></th>
+    </tr>
 
-        .btn {
-            display: inline-block;
-            padding: 10px 25px;
-            margin: 10px 5px;
-            font-size: 16px;
-            font-weight: bold;
-            color: #fff;
-            background-color: rgba(250, 250, 250, 0.8);
-            border: none;
-            border-radius: 25px; 
-            cursor: pointer;
-            text-decoration: none;
-            transition: background-color 0.3s, transform 0.2s;
-        }
+    <form action="/aksi_login" method="post">
+        @csrf
 
-        .btn:hover {
-            background-color: rgba(133, 133, 133, 1); 
-            transform: scale(1.05); 
-        }
+        <tr>
+            <td class="texting">
+                Username: <br>
+                <input type="text" name="u" id="u">
+            </td>
+        </tr>
 
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid rgba(32, 32, 32, 0.8);
-            color: rgba(97, 97, 97, 0.9);
-        }
+        <tr>
+            <td class="texting">
+                Password: <br>
+                <input type="password" name="p" id="p">
+            </td>
+        </tr>
 
-        .btn-outline:hover {
-            background-color: rgba(37, 37, 37, 0.8);
-            color: white;
-        }
-    </style>
-</head>
-<body>
-    <center>
-        <table>
-            <tr>
-                <th colspan="2"><h1>Login</h1></th>
-            </tr>
-            <form action="/aksi_login" method="post">
-                @csrf
-                <tr>
-                    <td>Username: <br>
-                        <input type="text" name="u">
-                    </td>
-                </tr>
-                <tr>
-                    <td>Password: <br>
-                        <input type="password" name="p">
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <input type="submit" value="Login" class="btn">
-                    </td>
-                </tr>
-            </form>
-        </table>
+        <tr>
+            <td>
+                <button type="submit" class="btn">Login</button>
+            </td>
+        </tr>
 
-        <a href="/register" class="btn btn-outline">Sign Up</a>
-    </center>
-</body>
-</html>
+        <tr>
+            <td>
+                <a href="/register" class="btn">Sign Up</a>
+            </td>
+        </tr>
+
+    </form>
+</table>
+
+
+
+<div class="modal fade" id="s" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Info</h5></div>
+            <div class="modal-body text-center">
+                Please fill in username and password.
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div> 
+    </div>
+</div>
+
+
+<div class="modal fade" id="wr" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Info</h5></div>
+            <div class="modal-body text-center">
+                Wrong username and/or password.
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+ @if (session('login_error'))
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        new bootstrap.Modal(document.getElementById('wr')).show();
+    });
+</script>
+@endif
+
+@endsection

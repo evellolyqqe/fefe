@@ -11,7 +11,6 @@
     <form action="/saveEmployee" method="POST">
         @csrf
         <table>
-            {{-- USER ACCOUNT CREATION --}}
             <tr><th colspan="2"><h3>User Login Info</h3></th></tr>
             <tr><th>Username:</th><td><input type="text" name="username" required></td></tr>
             <tr><th>Password:</th><td><input type="password" name="password" required></td></tr>
@@ -26,7 +25,6 @@
                 </td>
             </tr>
 
-            {{-- EMPLOYEE DETAILS --}}
             <tr><th colspan="2"><h3>Employee Information</h3></th></tr>
             <tr><th>Name:</th><td><input type="text" name="employeename" required></td></tr>
             <tr><th>Age:</th><td><input type="number" name="employeeage" min="18" required></td></tr>
